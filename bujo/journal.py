@@ -7,7 +7,8 @@ from datetime import date, time
 from typing import Optional
 
 from bujo.entries import Entry, Event, Note, Signifier, Task
-from bujo.exceptions import EntryNotFoundError, InvalidTransitionError
+from bujo.exceptions import (EntryNotFoundError, InvalidDateError,
+                             InvalidTransitionError)
 from bujo.logs import BaseLog, DailyLog, MonthlyLog
 
 logger = logging.getLogger(__name__)
@@ -73,9 +74,10 @@ class Journal:
         event_date: date,
         event_time: Optional[time] = None,
         description: str = "",
+        signifier: Optional[Signifier] = None,
     ) -> Event:
         """Ajoute un événement au Daily Log de sa date."""
-        event = Event(name, event_date, event_time, description)
+        event = Event(name, event_date, event_time, description, signifier)
         self._register(event, self.daily_log(event_date))
         return event
 
@@ -120,27 +122,98 @@ class Journal:
         return entry
 
     def pending_tasks(self) -> list[Task]:
-        """Retourne toutes les tâches à faire, tous logs confondus."""
-        return [t for log in self._daily_logs.values()
-                for t in log.pending_tasks()]
+        """Retourne toutes les tâches à faire, tous logs confondus.
 
-    # --- Niveau 2 : à vous de jouer ---------------------------------------
+        Les Daily Logs et les Monthly Logs (qui reçoivent les tâches
+        migrées en fin de mois) sont parcourus.
+        """
+        logs: list[BaseLog] = [*self._daily_logs.values(),
+                               *self._monthly_logs.values()]
+        return [t for log in logs for t in log.pending_tasks()]
+
+    # --- Niveau 2 : migration ---------------------------------------------
+    def _migrate(self, task: Task, target_log: BaseLog,
+                 target_date: date) -> Task:
+        """Migre ``task`` vers ``target_log`` et retourne la nouvelle tâche.
+
+        Décision de conception (cf. CONCEPT.md) : comme dans un vrai BuJo,
+        l'ancienne ligne est conservée et marquée ``>`` (MIGRATED) ; une
+        nouvelle tâche TODO, avec un nouvel id, est réécrite dans le log
+        cible. Nom, description et signifiant sont recopiés, et
+        ``origin_id`` garde le lien vers l'ancienne tâche.
+        """
+        # Changer d'état en premier : si la tâche n'est pas TODO,
+        # InvalidTransitionError est levée avant toute création.
+        task.mark_migrated()
+        new_task = Task(task.name, task.description, target_date,
+                        task.signifier, origin_id=task.id)
+        self._register(new_task, target_log)
+        logger.info("Migration %r -> %s", task, target_log.title)
+        return new_task
+
     def migrate_task(self, entry_id: str, target_day: date) -> Task:
         """Migre une tâche vers le Daily Log de ``target_day``.
 
-        Idée : marquer l'ancienne en MIGRATED, créer une nouvelle Task
-        (même nom, même description, ``origin_id=ancienne.id``) dans le
-        log cible, et la retourner.
-
-        Questions à trancher en binôme :
-          - peut-on migrer vers une date passée ? vers le même jour ?
-          - que faire du signifiant ?
+        :param entry_id: identifiant de la tâche à migrer
+        :param target_day: jour cible, strictement après le jour de la tâche
+        :return: la nouvelle tâche créée dans le log cible
+        :raises EntryNotFoundError: si l'id est inconnu
+        :raises InvalidTransitionError: si l'entrée n'est pas une tâche
+            ou n'est pas à l'état TODO
+        :raises InvalidDateError: si ``target_day`` n'est pas dans le futur
+            par rapport au log de la tâche
         """
-        raise NotImplementedError  # TODO (niveau 2)
+        task = self.get_task(entry_id)
+        # Migrer, c'est reporter : vers le passé ou le même jour, cela
+        # n'a pas de sens dans la méthode BuJo.
+        if target_day <= task.log_date:
+            logger.error("Migration de %r vers %s refusée (date non future)",
+                         task, target_day)
+            raise InvalidDateError(
+                f"La date cible {target_day} doit être postérieure "
+                f"au {task.log_date}."
+            )
+        return self._migrate(task, self.daily_log(target_day), target_day)
 
     def migrate_day(self, source: date, target: date) -> list[Task]:
-        """Migre toutes les tâches TODO du jour ``source`` vers ``target``."""
-        raise NotImplementedError  # TODO (niveau 2)
+        """Migre toutes les tâches TODO du jour ``source`` vers ``target``.
 
-    # TODO (niveau 2) : migrate_month(year, month)
+        :return: la liste des nouvelles tâches (vide s'il n'y a rien à
+            migrer)
+        :raises InvalidDateError: si ``target`` n'est pas après ``source``
+        """
+        if target <= source:
+            raise InvalidDateError(
+                f"La date cible {target} doit être postérieure à {source}."
+            )
+        # On copie la liste car migrer ajoute des entrées dans les logs.
+        pending = list(self.daily_log(source).pending_tasks())
+        return [self.migrate_task(t.id, target) for t in pending]
+
+    def migrate_month(self, year: int, month: int) -> list[Task]:
+        """Migre les tâches TODO du mois vers le Monthly Log suivant.
+
+        Toutes les tâches à faire des Daily Logs du mois, ainsi que celles
+        du Monthly Log du mois, sont réécrites dans le Monthly Log du mois
+        suivant (décembre -> janvier de l'année suivante).
+
+        :return: la liste des nouvelles tâches
+        :raises InvalidDateError: si le mois est invalide
+        """
+        source_month = self.monthly_log(year, month)  # valide le mois
+        next_year, next_month = (year + 1, 1) if month == 12 \
+            else (year, month + 1)
+        target_log = self.monthly_log(next_year, next_month)
+        target_date = date(next_year, next_month, 1)
+
+        pending: list[Task] = []
+        for day, log in sorted(self._daily_logs.items()):
+            if (day.year, day.month) == (year, month):
+                pending.extend(log.pending_tasks())
+        pending.extend(source_month.pending_tasks())
+
+        logger.info("Migration du mois %02d/%d : %d tâche(s)",
+                    month, year, len(pending))
+        return [self._migrate(t, target_log, target_date) for t in pending]
+
     # TODO (niveau 3) : schedule_task, collections, save/load (storage.py)

@@ -83,7 +83,7 @@ class DailyLog(BaseLog):
 
     @property
     def title(self) -> str:
-        """Titre du type ``Lundi 23/11/2026``."""
+        """Titre du type ``23/11/2026``."""
         return self.day.strftime("%d/%m/%Y")
 
 
