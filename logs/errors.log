@@ -1,1 +1,3 @@
 2026-12-05 09:54:18,236 | ERROR    | bujo.entries | Transition interdite done -> done pour Task(id=01758d02, name='Lire le cours de mémoire')
+2026-12-05 10:18:49,192 | ERROR    | bujo.entries | Transition interdite done -> done pour Task(id=cd3f9042, name='Lire le cours de mémoire')
+2026-12-05 10:19:29,707 | ERROR    | bujo.entries | Transition interdite done -> done pour Task(id=daba20b6, name='Lire le cours de mémoire')

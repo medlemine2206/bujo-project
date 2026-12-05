@@ -29,7 +29,7 @@ from bujo.journal import IndexEntry, Journal
 from bujo.logging_config import setup_logging
 from bujo.logs import Collection, DailyLog, FutureLog, MonthlyLog
 
-__version__ = "1.0.0"
+__version__ = "1.1.0"
 
 # Bonne pratique pour une bibliothèque : ne rien afficher par défaut,
 # c'est l'application qui décide (via setup_logging).

@@ -7,7 +7,10 @@ html, body, [data-testid="stAppViewContainer"] {
   font-family: Inter, sans-serif; color: var(--text); background: #EEF0F4;
 }
 [data-testid="stHeader"] { background: transparent; }
-[data-testid="stToolbar"] { display: none; }
+[data-testid="stAppDeployButton"] { display: none; }
+/* Le menu se masque avec notre bouton : on retire les flèches natives. */
+[data-testid="stSidebarCollapseButton"], [data-testid="stExpandSidebarButton"],
+[data-testid="stSidebarCollapsedControl"] { display: none !important; }
 .block-container { padding-top: 2rem; max-width: 1400px; }
 
 /* Barre latérale bleu nuit */
@@ -34,11 +37,16 @@ html, body, [data-testid="stAppViewContainer"] {
 .side-list li { display: flex; justify-content: space-between; padding: 7px 12px; font-size: 14px; }
 .side-list span { color: #9AA4BC !important; }
 .legend { margin-top: 24px; padding: 14px; border: 1px solid #2E3E66; border-radius: 12px; display: grid; grid-template-columns: 1fr 1fr; gap: 8px 12px; font-size: 12px; }
+[data-testid="stSidebar"] .stButton button { background: #1F2E52; border: 1px solid #2E3E66; width: 100%; margin-top: 12px; }
+[data-testid="stSidebar"] .stButton button:hover { border-color: var(--accent); }
 .legend b { color: #fff !important; } .legend .acc { color: var(--accent) !important; }
 
 /* En-tête */
 .top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px; margin-bottom: 8px; }
 .hello { font: 600 30px Caveat, cursive; color: #3A4664; margin: 0; }
+.goals { margin: 6px 0 0; font-size: 14px; color: var(--muted); }
+.intro { font-size: 16px; color: #3A4664; max-width: 640px; }
+.current { font-weight: 600; margin: 8px 0; }
 .top h1 { font: 700 44px/1.05 "Space Grotesk", sans-serif; letter-spacing: -.03em; color: var(--ink); margin: 0; padding: 0; }
 .chip { display: inline-flex; align-items: center; gap: 10px; padding: 10px 16px; border-radius: 999px; background: var(--ink); color: #fff; font-size: 14px; }
 .chip i { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); }
@@ -70,7 +78,22 @@ html, body, [data-testid="stAppViewContainer"] {
 .meta { font-size: 13px; color: var(--muted); }
 .pill { font-size: 12px; font-weight: 600; padding: 5px 10px; border-radius: 999px; white-space: nowrap; }
 
-/* Calendrier */
+/* Calendrier cliquable (boutons Streamlit) */
+[class*="st-key-cal-"] { background: #fff; border-radius: 20px; padding: 18px 20px 14px; margin-bottom: 16px; box-shadow: 0 1px 2px rgba(20,33,61,.08), 0 8px 24px rgba(20,33,61,.06); gap: 4px; }
+[class*="st-key-cal-"] [data-testid="stHorizontalBlock"] { gap: 4px; }
+[class*="st-key-cal-"] [data-testid="stColumn"] { min-width: 0 !important; }
+[class*="st-key-cal-"] .stButton button { min-height: 38px; height: 38px; padding: 0 2px; border: 0; background: transparent; color: var(--text); border-radius: 9px; box-shadow: none; }
+[class*="st-key-cal-"] .stButton button:hover { background: #EEF0F4; color: var(--ink); }
+[class*="st-key-cal-"] .stButton button[kind="primary"] { background: var(--ink); color: #fff; }
+.cal-title { display: flex; flex-direction: column; align-items: center; gap: 2px; text-align: center; }
+.cal-title h3 { font: 700 20px "Space Grotesk", sans-serif !important; color: var(--ink) !important; margin: 0; padding: 0 !important; }
+[class*="st-key-cal-"] .cal { margin: 10px 0 2px; }
+[class*="st-key-cal-"] [class*="-prev"] button, [class*="st-key-cal-"] [class*="-next"] button { background: #EEF0F4; font-size: 18px; width: 38px; }
+.cal-title h3 * { font-size: inherit !important; }
+.cal-title [data-testid="stHeaderActionElements"] { display: none; }
+.cal-title span { font-size: 12px; color: var(--muted); }
+
+/* Calendrier (HTML) */
 .cal { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; text-align: center; }
 .dow { font-size: 12px; color: var(--muted); padding-bottom: 4px; }
 .day { height: 38px; border-radius: 9px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; font-size: 13px; }

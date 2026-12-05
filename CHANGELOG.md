@@ -3,6 +3,19 @@
 Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/),
 versions selon [SemVer](https://semver.org/lang/fr/).
 
+## [1.1.0] — 2026-12-05
+
+### Ajouté
+- Profil de l'utilisateur (`bujo.profile`) : prénom, type de profil
+  (étudiant, enseignant, administration, alternant/salarié, personnel),
+  objectifs, collections de départ.
+- 20 modèles d'entrées (`bujo.templates`) : séance de révision, préparer
+  un examen, préparer un cours (ING1…), corriger des copies, planifier une
+  réunion, suivi de dossier, livrable, liste de courses…
+- Interface : questionnaire au premier lancement, onglet « Modèles » selon
+  le profil, calendrier cliquable (un clic ouvre le Daily Log du jour),
+  bouton pour masquer ou afficher le menu.
+
 ## [1.0.0] — 2026-12-05
 
 ### Ajouté

@@ -6,10 +6,10 @@
     "2026-12-05": [
       {
         "type": "Task",
-        "id": "59d592b4f0eb4d829edb5c76affb0643",
+        "id": "b64bf08a4db046c1bff2414570863065",
         "name": "Rendre le projet",
         "description": "dépôt GitHub public",
-        "created_at": "2026-12-05T09:54:18.235795",
+        "created_at": "2026-12-05T10:19:29.703198",
         "log_date": "2026-12-05",
         "signifier": "*",
         "state": "migrated",
@@ -18,10 +18,10 @@
       },
       {
         "type": "Event",
-        "id": "377dc7e20a294057935766c4428e31ae",
+        "id": "9b0ead3523be430babf2bdc0af320bd7",
         "name": "Réunion binôme",
         "description": "",
-        "created_at": "2026-12-05T09:54:18.236000",
+        "created_at": "2026-12-05T10:19:29.704197",
         "log_date": "2026-12-05",
         "signifier": null,
         "event_time": "14:00:00",
@@ -29,19 +29,19 @@
       },
       {
         "type": "Note",
-        "id": "5a9e8e50ffde4a4bbb5733af9b55f6a5",
+        "id": "b4a4eedc75414299a5f1d635ccdc654e",
         "name": "Idée : statistiques de migration",
         "description": "",
-        "created_at": "2026-12-05T09:54:18.236044",
+        "created_at": "2026-12-05T10:19:29.704197",
         "log_date": "2026-12-05",
         "signifier": "!"
       },
       {
         "type": "Task",
-        "id": "01758d022daa46828fe25e52a00515c3",
+        "id": "daba20b6162547fbb47f5ec27748825d",
         "name": "Lire le cours de mémoire",
         "description": "",
-        "created_at": "2026-12-05T09:54:18.236074",
+        "created_at": "2026-12-05T10:19:29.704197",
         "log_date": "2026-12-05",
         "signifier": null,
         "state": "done",
@@ -50,10 +50,10 @@
       },
       {
         "type": "Task",
-        "id": "a940ed2c337f4499bf26d0e25f1239f0",
+        "id": "a052cc1f1c3d46199cc610690b4f25c3",
         "name": "Aller au sport",
         "description": "",
-        "created_at": "2026-12-05T09:54:18.236138",
+        "created_at": "2026-12-05T10:19:29.705199",
         "log_date": "2026-12-05",
         "signifier": null,
         "state": "cancelled",
@@ -64,38 +64,38 @@
     "2026-12-06": [
       {
         "type": "Task",
-        "id": "32ff08beffe14fe7878b3c51fb42feda",
+        "id": "1ec5075024e94d46a549085d5e879224",
         "name": "Rendre le projet",
         "description": "dépôt GitHub public",
-        "created_at": "2026-12-05T09:54:18.236207",
+        "created_at": "2026-12-05T10:19:29.705199",
         "log_date": "2026-12-06",
         "signifier": "*",
         "state": "migrated",
-        "origin_id": "59d592b4f0eb4d829edb5c76affb0643",
+        "origin_id": "b64bf08a4db046c1bff2414570863065",
         "deadline": "2026-12-15"
       }
     ],
     "2026-12-07": [
       {
         "type": "Task",
-        "id": "9b4387ff60da4a1d964bca7fa41154ec",
+        "id": "35448d6205e8400daac144faf32c94e9",
         "name": "Rendre le projet",
         "description": "dépôt GitHub public",
-        "created_at": "2026-12-05T09:54:18.236259",
+        "created_at": "2026-12-05T10:19:29.705199",
         "log_date": "2026-12-07",
         "signifier": "*",
         "state": "todo",
-        "origin_id": "32ff08beffe14fe7878b3c51fb42feda",
+        "origin_id": "1ec5075024e94d46a549085d5e879224",
         "deadline": "2026-12-15"
       }
     ],
     "2026-12-16": [
       {
         "type": "Event",
-        "id": "50a577d373944343a87b866c70686b05",
+        "id": "22bd79d80c6648e484b9fb64d56c85ef",
         "name": "Soutenance",
         "description": "",
-        "created_at": "2026-12-05T09:54:18.236287",
+        "created_at": "2026-12-05T10:19:29.705199",
         "log_date": "2026-12-16",
         "signifier": null,
         "event_time": "09:00:00",
@@ -107,10 +107,10 @@
   "future_log": [
     {
       "type": "Task",
-      "id": "b3b61d2508f04edb9942a16f94573118",
+      "id": "947000bd0e634f88821fa90298a81c16",
       "name": "Préparer le stage",
       "description": "",
-      "created_at": "2026-12-05T09:54:18.236316",
+      "created_at": "2026-12-05T10:19:29.706430",
       "log_date": "2027-03-01",
       "signifier": null,
       "state": "todo",
@@ -125,10 +125,10 @@
       "entries": [
         {
           "type": "Task",
-          "id": "c60624cbd0fb43628b7caa2db1f70711",
+          "id": "f9e8630e6ba54d2b85ad2a7477ad388b",
           "name": "Clean Code",
           "description": "",
-          "created_at": "2026-12-05T09:54:18.236399",
+          "created_at": "2026-12-05T10:19:29.706430",
           "log_date": "2026-12-05",
           "signifier": null,
           "state": "todo",
@@ -137,10 +137,10 @@
         },
         {
           "type": "Task",
-          "id": "b3ae6b58945b46948b49d25ef835e427",
+          "id": "9a8fba31233d4a4aac30e9cea49f2042",
           "name": "Fluent Python",
           "description": "",
-          "created_at": "2026-12-05T09:54:18.236429",
+          "created_at": "2026-12-05T10:19:29.706430",
           "log_date": "2026-12-05",
           "signifier": null,
           "state": "todo",
