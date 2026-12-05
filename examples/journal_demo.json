@@ -1,0 +1,153 @@
+{
+  "format": "bujo-journal",
+  "version": 1,
+  "future_capacity": 8,
+  "daily_logs": {
+    "2026-12-05": [
+      {
+        "type": "Task",
+        "id": "59d592b4f0eb4d829edb5c76affb0643",
+        "name": "Rendre le projet",
+        "description": "dépôt GitHub public",
+        "created_at": "2026-12-05T09:54:18.235795",
+        "log_date": "2026-12-05",
+        "signifier": "*",
+        "state": "migrated",
+        "origin_id": null,
+        "deadline": "2026-12-15"
+      },
+      {
+        "type": "Event",
+        "id": "377dc7e20a294057935766c4428e31ae",
+        "name": "Réunion binôme",
+        "description": "",
+        "created_at": "2026-12-05T09:54:18.236000",
+        "log_date": "2026-12-05",
+        "signifier": null,
+        "event_time": "14:00:00",
+        "end_time": "15:30:00"
+      },
+      {
+        "type": "Note",
+        "id": "5a9e8e50ffde4a4bbb5733af9b55f6a5",
+        "name": "Idée : statistiques de migration",
+        "description": "",
+        "created_at": "2026-12-05T09:54:18.236044",
+        "log_date": "2026-12-05",
+        "signifier": "!"
+      },
+      {
+        "type": "Task",
+        "id": "01758d022daa46828fe25e52a00515c3",
+        "name": "Lire le cours de mémoire",
+        "description": "",
+        "created_at": "2026-12-05T09:54:18.236074",
+        "log_date": "2026-12-05",
+        "signifier": null,
+        "state": "done",
+        "origin_id": null,
+        "deadline": null
+      },
+      {
+        "type": "Task",
+        "id": "a940ed2c337f4499bf26d0e25f1239f0",
+        "name": "Aller au sport",
+        "description": "",
+        "created_at": "2026-12-05T09:54:18.236138",
+        "log_date": "2026-12-05",
+        "signifier": null,
+        "state": "cancelled",
+        "origin_id": null,
+        "deadline": null
+      }
+    ],
+    "2026-12-06": [
+      {
+        "type": "Task",
+        "id": "32ff08beffe14fe7878b3c51fb42feda",
+        "name": "Rendre le projet",
+        "description": "dépôt GitHub public",
+        "created_at": "2026-12-05T09:54:18.236207",
+        "log_date": "2026-12-06",
+        "signifier": "*",
+        "state": "migrated",
+        "origin_id": "59d592b4f0eb4d829edb5c76affb0643",
+        "deadline": "2026-12-15"
+      }
+    ],
+    "2026-12-07": [
+      {
+        "type": "Task",
+        "id": "9b4387ff60da4a1d964bca7fa41154ec",
+        "name": "Rendre le projet",
+        "description": "dépôt GitHub public",
+        "created_at": "2026-12-05T09:54:18.236259",
+        "log_date": "2026-12-07",
+        "signifier": "*",
+        "state": "todo",
+        "origin_id": "32ff08beffe14fe7878b3c51fb42feda",
+        "deadline": "2026-12-15"
+      }
+    ],
+    "2026-12-16": [
+      {
+        "type": "Event",
+        "id": "50a577d373944343a87b866c70686b05",
+        "name": "Soutenance",
+        "description": "",
+        "created_at": "2026-12-05T09:54:18.236287",
+        "log_date": "2026-12-16",
+        "signifier": null,
+        "event_time": "09:00:00",
+        "end_time": null
+      }
+    ]
+  },
+  "monthly_logs": {},
+  "future_log": [
+    {
+      "type": "Task",
+      "id": "b3b61d2508f04edb9942a16f94573118",
+      "name": "Préparer le stage",
+      "description": "",
+      "created_at": "2026-12-05T09:54:18.236316",
+      "log_date": "2027-03-01",
+      "signifier": null,
+      "state": "todo",
+      "origin_id": null,
+      "deadline": null
+    }
+  ],
+  "collections": [
+    {
+      "name": "Lectures",
+      "description": "livres conseillés",
+      "entries": [
+        {
+          "type": "Task",
+          "id": "c60624cbd0fb43628b7caa2db1f70711",
+          "name": "Clean Code",
+          "description": "",
+          "created_at": "2026-12-05T09:54:18.236399",
+          "log_date": "2026-12-05",
+          "signifier": null,
+          "state": "todo",
+          "origin_id": null,
+          "deadline": null
+        },
+        {
+          "type": "Task",
+          "id": "b3ae6b58945b46948b49d25ef835e427",
+          "name": "Fluent Python",
+          "description": "",
+          "created_at": "2026-12-05T09:54:18.236429",
+          "log_date": "2026-12-05",
+          "signifier": null,
+          "state": "todo",
+          "origin_id": null,
+          "deadline": null
+        }
+      ]
+    }
+  ]
+}

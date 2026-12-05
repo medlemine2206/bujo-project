@@ -80,44 +80,45 @@ le log fait juste `entry.render()` sans savoir de quel type il s'agit.
 
 ## 5. Découpage en modules
 
-| Module                 | Rôle                                   | Niveau |
-|------------------------|----------------------------------------|--------|
-| `bujo/exceptions.py`   | Exceptions personnalisées              | 1      |
-| `bujo/entries.py`      | Entry, Task, Event, Note, enums        | 1      |
-| `bujo/logs.py`         | DailyLog, MonthlyLog (FutureLog)       | 1–2    |
-| `bujo/journal.py`      | Classe Journal (façade de l'API)       | 1–2    |
-| `bujo/logging_config.py` | Config logging (debug.log + errors.log) | 1   |
-| `bujo/storage.py`      | Sauvegarde/chargement JSON             | 3      |
-| `bujo/export.py`       | Export Markdown                        | 3      |
-| `bujo/search.py`       | Recherche multi-critères               | 3      |
-| `bujo/cli.py`          | Interface argparse (`bujo add ...`)    | bonus  |
+| Module                    | Rôle                                              | Niveau |
+|---------------------------|---------------------------------------------------|--------|
+| `bujo/exceptions.py`      | Exceptions personnalisées                         | 1      |
+| `bujo/entries.py`         | Entry, Task, Event, Note, états, signifiants      | 1      |
+| `bujo/logs.py`            | DailyLog, MonthlyLog, FutureLog, Collection       | 1–3    |
+| `bujo/journal.py`         | Classe Journal (façade de l'API) + index          | 1–3    |
+| `bujo/logging_config.py`  | Logging : `debug.log` + `errors.log`              | 1      |
+| `bujo/parser.py`          | Saisie rapide (« * • Rendre le projet »)          | 3      |
+| `bujo/storage.py`         | Sauvegarde / chargement JSON sûr                  | 3      |
+| `bujo/search.py`          | Recherche multi-critères, tâches en retard        | 3      |
+| `bujo/export.py`          | Export Markdown                                   | 3      |
+| `bujo/stats.py`           | Bilan, chaîne de migration, tâches chroniques     | 3      |
+| `bujo/cli.py`             | Commande `bujo` (argparse) + assistant de revue   | bonus  |
+| `app/streamlit_app.py`    | Interface graphique Streamlit                     | bonus  |
 
-## 6. Ce qui est déjà fait / ce qui reste
+## 6. Future Log et collections
 
-**Fourni dans ce squelette (niveau 1 quasi complet) :**
-- Hiérarchie Entry/Task/Event/Note avec validation et symboles
-- Machine à états de Task (complete, cancel, schedule, mark_migrated)
-- DailyLog/MonthlyLog basiques
-- Journal : add_task, add_event, add_note, complete_task, delete_entry,
-  pending_tasks, get_entry
-- Logging vers 2 fichiers, exceptions, premiers tests, CI GitHub Actions
+```
+    Task TODO  ── schedule_task(id, 2027, 3) ──►  Task SCHEDULED  (<)
+                                                   + copie TODO dans le Future Log
+                                                     (log_date = 01/03/2027, origin_id)
 
-**À vous de réfléchir et coder (marqué `TODO` dans le code) :**
-- `Journal.migrate_task()` et `Journal.migrate_day()` / `migrate_month()` (niveau 2)
-- Affichage complet d'un log en rapid logging, tri, en-têtes (niveau 2)
-- FutureLog, Collection, Index (niveau 3)
-- `storage.py` (JSON, **pas de pickle**), `export.py`, `search.py` (niveau 3)
-- Compléter les tests → objectif couverture > 90 %
-- Sphinx, packaging `pyproject.toml`, déploiement PyPI (bonus)
+    en mars 2027 : open_month(2027, 3)
+        copie du Future Log  ──►  MIGRATED (>)
+        + nouvelle tâche TODO dans le Monthly Log de mars
+```
 
-## 7. Proposition de répartition à deux
+Les collections sont des pages libres nommées (`create_collection`), qui
+reçoivent des tâches et des notes (`collection="Lectures"`). Un événement
+appartient toujours à un jour. L'index (`journal.index()`) liste le Future
+Log, les mois, les jours non vides et les collections.
 
-| Personne A                          | Personne B                         |
-|-------------------------------------|------------------------------------|
-| entries.py + tests du cycle de vie  | logs.py + journal.py + leurs tests |
-| migration (niveau 2)                | affichage rapid logging (niveau 2) |
-| storage.py (JSON)                   | export.py + search.py              |
-| CI + flake8/pydocstyle              | Sphinx + README                    |
+## 7. Avancement
 
-Travaillez sur des branches (`feature/migration`, `feature/storage`…) et
-fusionnez par Pull Request en vous relisant mutuellement.
+| Niveau | Contenu | État |
+|---|---|---|
+| 1 | tâches, cycle de vie, 3 types d'entrées, logging, exceptions | ✅ |
+| 2 | Daily/Monthly Logs, migration jour/mois, signifiants, affichage | ✅ |
+| 3 | Future Log, index, collections, JSON, Markdown, recherche, couverture > 90 % | ✅ (100 %) |
+| Bonus | packaging PyPI + CD, CLI, Docker, GUI Streamlit, assistant de migration, stats | ✅ |
+
+Les décisions importantes sont détaillées dans `docs/adr/`.

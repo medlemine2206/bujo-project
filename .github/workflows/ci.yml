@@ -5,21 +5,53 @@ on: [push, pull_request]
 jobs:
   quality-and-tests:
     runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version: ["3.10", "3.11", "3.12"]
     steps:
       - uses: actions/checkout@v4
 
       - uses: actions/setup-python@v5
         with:
-          python-version: "3.11"
+          python-version: ${{ matrix.python-version }}
 
       - name: Installer les dépendances
         run: pip install -r requirements.txt
 
       - name: PEP 8 (flake8)
-        run: flake8 bujo tests
+        run: flake8 bujo tests app examples
 
       - name: Docstrings (pydocstyle)
-        run: pydocstyle bujo
+        run: pydocstyle bujo app examples
 
-      - name: Tests unitaires + couverture
-        run: pytest --cov=bujo --cov-report=term-missing
+      - name: Tests unitaires + couverture (minimum 90 %)
+        run: pytest --cov=bujo --cov-report=term-missing --cov-fail-under=90
+
+  docs:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+      - name: Construire la documentation Sphinx (avertissements = erreurs)
+        run: sphinx-build -W -b html docs docs/_build/html
+
+  package:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install build twine
+      - name: Construire le paquet et vérifier les métadonnées
+        run: |
+          python -m build
+          twine check dist/*
+      - name: Installer le wheel dans un environnement vierge
+        run: |
+          python -m venv /tmp/clean
+          /tmp/clean/bin/pip install dist/*.whl
+          cd /tmp && BUJO_FILE=/tmp/j.json /tmp/clean/bin/bujo add "• test"
