@@ -1,0 +1,26 @@
+2026-12-05 09:54:18,235 | DEBUG    | bujo.journal | Création du Daily Log 2026-12-05
+2026-12-05 09:54:18,235 | INFO     | bujo.journal | Ajout Task(id=59d592b4, name='Rendre le projet') dans 05/12/2026
+2026-12-05 09:54:18,236 | INFO     | bujo.journal | Ajout Event(id=377dc7e2, name='Réunion binôme') dans 05/12/2026
+2026-12-05 09:54:18,236 | INFO     | bujo.journal | Ajout Note(id=5a9e8e50, name='Idée : statistiques de migration') dans 05/12/2026
+2026-12-05 09:54:18,236 | INFO     | bujo.journal | Ajout Task(id=01758d02, name='Lire le cours de mémoire') dans 05/12/2026
+2026-12-05 09:54:18,236 | DEBUG    | bujo.entries | Task(id=01758d02, name='Lire le cours de mémoire') : todo -> done
+2026-12-05 09:54:18,236 | INFO     | bujo.journal | Tâche terminée : 01758d022daa46828fe25e52a00515c3
+2026-12-05 09:54:18,236 | INFO     | bujo.journal | Ajout Task(id=a940ed2c, name='Aller au sport') dans 05/12/2026
+2026-12-05 09:54:18,236 | DEBUG    | bujo.entries | Task(id=a940ed2c, name='Aller au sport') : todo -> cancelled
+2026-12-05 09:54:18,236 | INFO     | bujo.journal | Tâche abandonnée : a940ed2c337f4499bf26d0e25f1239f0
+2026-12-05 09:54:18,236 | DEBUG    | bujo.journal | Création du Daily Log 2026-12-06
+2026-12-05 09:54:18,236 | DEBUG    | bujo.entries | Task(id=59d592b4, name='Rendre le projet') : todo -> migrated
+2026-12-05 09:54:18,236 | INFO     | bujo.journal | Ajout Task(id=32ff08be, name='Rendre le projet') dans 06/12/2026
+2026-12-05 09:54:18,236 | INFO     | bujo.journal | Migration Task(id=59d592b4, name='Rendre le projet') -> 06/12/2026
+2026-12-05 09:54:18,236 | DEBUG    | bujo.journal | Création du Daily Log 2026-12-07
+2026-12-05 09:54:18,236 | DEBUG    | bujo.entries | Task(id=32ff08be, name='Rendre le projet') : todo -> migrated
+2026-12-05 09:54:18,236 | INFO     | bujo.journal | Ajout Task(id=9b4387ff, name='Rendre le projet') dans 07/12/2026
+2026-12-05 09:54:18,236 | INFO     | bujo.journal | Migration Task(id=32ff08be, name='Rendre le projet') -> 07/12/2026
+2026-12-05 09:54:18,236 | DEBUG    | bujo.journal | Création du Daily Log 2026-12-16
+2026-12-05 09:54:18,236 | INFO     | bujo.journal | Ajout Event(id=50a577d3, name='Soutenance') dans 16/12/2026
+2026-12-05 09:54:18,236 | INFO     | bujo.journal | Ajout Task(id=b3b61d25, name='Préparer le stage') dans Future Log
+2026-12-05 09:54:18,236 | INFO     | bujo.journal | Création de la collection 'Lectures'
+2026-12-05 09:54:18,236 | INFO     | bujo.journal | Ajout Task(id=c60624cb, name='Clean Code') dans Lectures
+2026-12-05 09:54:18,236 | INFO     | bujo.journal | Ajout Task(id=b3ae6b58, name='Fluent Python') dans Lectures
+2026-12-05 09:54:18,236 | ERROR    | bujo.entries | Transition interdite done -> done pour Task(id=01758d02, name='Lire le cours de mémoire')
+2026-12-05 09:54:18,242 | INFO     | bujo.storage | Journal sauvegardé dans /home/claude/repos/ours/examples/journal_demo.json (11 entrées)

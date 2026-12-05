@@ -1,0 +1,65 @@
+# Déploiement continu : publié sur TestPyPI puis PyPI à chaque tag vX.Y.Z.
+#
+#   git tag v1.0.0
+#   git push origin v1.0.0
+#
+# Les jetons sont stockés dans les secrets du dépôt (Settings > Secrets and
+# variables > Actions) : TEST_PYPI_API_TOKEN et PYPI_API_TOKEN. Ils ne
+# doivent jamais apparaître dans le code.
+name: Publish
+
+on:
+  push:
+    tags: ["v*.*.*"]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Vérifier que le tag correspond à la version du code
+        run: |
+          VERSION=$(python -c "import bujo; print(bujo.__version__)")
+          test "v$VERSION" = "${GITHUB_REF_NAME}" || {
+            echo "Le tag ${GITHUB_REF_NAME} ne correspond pas à $VERSION"
+            exit 1
+          }
+      - run: pip install -r requirements.txt
+      - name: Tests avant publication
+        run: pytest --cov=bujo --cov-fail-under=90
+      - name: Construire
+        run: |
+          python -m build
+          twine check dist/*
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dist
+          path: dist/
+
+  testpypi:
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: dist
+          path: dist/
+      - uses: pypa/gh-action-pypi-publish@release/v1
+        with:
+          repository-url: https://test.pypi.org/legacy/
+          password: ${{ secrets.TEST_PYPI_API_TOKEN }}
+
+  pypi:
+    needs: testpypi
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: dist
+          path: dist/
+      - uses: pypa/gh-action-pypi-publish@release/v1
+        with:
+          password: ${{ secrets.PYPI_API_TOKEN }}
