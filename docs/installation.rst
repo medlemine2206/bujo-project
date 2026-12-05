@@ -32,5 +32,5 @@ Vérifier l'installation
 
 .. code-block:: bash
 
-   pytest              # 247 tests
+   pytest              # 284 tests
    bujo --version

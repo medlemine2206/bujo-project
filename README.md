@@ -7,7 +7,7 @@ notes, rangés en Daily Logs, Monthly Logs, Future Log et collections, avec le
 geste central de la méthode : la **migration** des tâches non terminées.
 
 * aucune dépendance (bibliothèque standard uniquement) ;
-* 247 tests, **100 % de couverture** ;
+* 284 tests, **100 % de couverture** ;
 * une commande `bujo` et une interface graphique Streamlit en bonus.
 
 Projet de génie logiciel — CY Tech, 2026. Le modèle objet et les choix de
@@ -116,6 +116,22 @@ Le journal est enregistré dans `~/.bujo/journal.json` (modifiable avec
 ```bash
 pip install streamlit
 streamlit run app/streamlit_app.py
+```
+
+Au premier lancement, un questionnaire demande le prénom, le profil
+(étudiant, enseignant, administration, alternant, usage personnel) et les
+objectifs. L'accueil, les **modèles** proposés (« Préparer un examen »,
+« Préparer un cours pour ING1 », « Planifier une réunion »…) et les
+collections de départ en dépendent. Le calendrier est cliquable et le menu
+peut être masqué.
+
+```python
+from bujo.profile import UserProfile
+from bujo.templates import TEMPLATES
+
+prof = UserProfile("Léa", "teacher", groups=["ING1"])
+prof.setup(journal)                      # crée la collection « Classe ING1 »
+TEMPLATES["prepare_class"].apply(journal, subject="Python", group="ING1")
 ```
 
 ## Docker (bonus)

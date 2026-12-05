@@ -24,7 +24,7 @@ import shutil
 import tempfile
 from os import PathLike
 from pathlib import Path
-from typing import Union
+from typing import Any, Union
 
 from bujo.exceptions import StorageError
 from bujo.journal import Journal
@@ -37,9 +37,11 @@ MAX_FILE_SIZE = 50 * 1024 * 1024
 PathType = Union[str, PathLike[str]]
 
 
-def save_journal(journal: Journal, path: PathType,
-                 backup: bool = True) -> Path:
-    """Sauvegarde ``journal`` dans le fichier JSON ``path``.
+def write_json_atomic(data: Any, path: PathType,
+                      backup: bool = True) -> Path:
+    """Écrit ``data`` en JSON dans ``path`` de façon atomique.
+
+    Utilisé pour le journal et pour le profil de l'utilisateur.
 
     :param backup: copier l'ancienne version dans ``<fichier>.bak``
     :return: le chemin du fichier écrit
@@ -47,7 +49,7 @@ def save_journal(journal: Journal, path: PathType,
     """
     target = Path(path)
     target.parent.mkdir(parents=True, exist_ok=True)
-    content = json.dumps(journal.to_dict(), ensure_ascii=False, indent=2)
+    content = json.dumps(data, ensure_ascii=False, indent=2)
     tmp_name = None
     try:
         if backup and target.exists():
@@ -65,8 +67,40 @@ def save_journal(journal: Journal, path: PathType,
     except OSError as exc:
         if tmp_name and os.path.exists(tmp_name):
             os.remove(tmp_name)
-        logger.error("Échec de la sauvegarde dans %s : %s", target, exc)
+        logger.error("Échec de l'écriture de %s : %s", target, exc)
         raise StorageError(f"Impossible d'écrire {target} : {exc}") from exc
+    return target
+
+
+def read_json(path: PathType) -> Any:
+    """Lit un fichier JSON en refusant les fichiers trop gros.
+
+    :raises StorageError: si le fichier est absent, trop gros ou invalide
+    """
+    source = Path(path)
+    try:
+        size = source.stat().st_size
+        if size > MAX_FILE_SIZE:
+            raise StorageError(
+                f"{source} est trop volumineux ({size} octets).")
+        return json.loads(source.read_text(encoding="utf-8"))
+    except StorageError:
+        logger.error("Fichier refusé : %s", source)
+        raise
+    except (OSError, UnicodeDecodeError, json.JSONDecodeError) as exc:
+        logger.error("Lecture impossible de %s : %s", source, exc)
+        raise StorageError(f"Impossible de lire {source} : {exc}") from exc
+
+
+def save_journal(journal: Journal, path: PathType,
+                 backup: bool = True) -> Path:
+    """Sauvegarde ``journal`` dans le fichier JSON ``path``.
+
+    :param backup: copier l'ancienne version dans ``<fichier>.bak``
+    :return: le chemin du fichier écrit
+    :raises StorageError: si l'écriture échoue
+    """
+    target = write_json_atomic(journal.to_dict(), path, backup)
     logger.info("Journal sauvegardé dans %s (%d entrées)", target,
                 len(journal))
     return target
@@ -78,26 +112,13 @@ def load_journal(path: PathType) -> Journal:
     :raises StorageError: si le fichier est absent, trop gros, n'est pas
         du JSON valide ou ne décrit pas un journal cohérent
     """
-    source = Path(path)
-    try:
-        size = source.stat().st_size
-        if size > MAX_FILE_SIZE:
-            raise StorageError(
-                f"{source} est trop volumineux ({size} octets).")
-        raw = source.read_text(encoding="utf-8")
-        data = json.loads(raw)
-    except StorageError:
-        logger.error("Fichier refusé : %s", source)
-        raise
-    except (OSError, UnicodeDecodeError, json.JSONDecodeError) as exc:
-        logger.error("Lecture impossible de %s : %s", source, exc)
-        raise StorageError(f"Impossible de lire {source} : {exc}") from exc
+    data = read_json(path)
     try:
         journal = Journal.from_dict(data)
     except StorageError as exc:
-        logger.error("Journal invalide dans %s : %s", source, exc)
+        logger.error("Journal invalide dans %s : %s", path, exc)
         raise
-    logger.info("Journal chargé depuis %s (%d entrées)", source, len(journal))
+    logger.info("Journal chargé depuis %s (%d entrées)", path, len(journal))
     return journal
 
 

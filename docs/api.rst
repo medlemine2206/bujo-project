@@ -21,6 +21,16 @@ Saisie rapide
 
 .. automodule:: bujo.parser
 
+Profil de l'utilisateur
+-----------------------
+
+.. automodule:: bujo.profile
+
+Modèles d'entrées
+-----------------
+
+.. automodule:: bujo.templates
+
 Sauvegarde
 ----------
 
