@@ -103,9 +103,16 @@ def main() -> None:
         return
 
     ctx = Context(journal, profile, trackers, st.session_state["dark"])
-    # Le menu se replie et se déplie avec les flèches de Streamlit
-    # (en haut à gauche) ; Streamlit mémorise ce choix dans le navigateur.
+    shown = st.session_state.setdefault("menu", True)
+    if not shown:
+        html_block('<style>section[data-testid="stSidebar"]'
+                   "{display:none !important}</style>")
     page = sidebar(ctx)
+    if st.button(":material/menu: " + ("Masquer le menu" if shown
+                                       else "Afficher le menu"),
+                 key="menu-toggle", type="tertiary"):
+        st.session_state["menu"] = not shown
+        st.rerun()
     PAGES[page][1](ctx)
 
 

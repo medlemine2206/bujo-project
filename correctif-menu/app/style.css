@@ -1,0 +1,134 @@
+/* Thème de l'interface bujo. Les couleurs viennent des variables --bg,
+   --surface, --text... définies par ui.inject_theme (clair ou sombre). Les
+   widgets Streamlit sont recolorés ici : l'interface garde le même aspect
+   quel que soit le thème de Streamlit ou du navigateur. */
+@import url("https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap");
+
+html, body, .stApp, [data-testid="stAppViewContainer"], [data-testid="stMain"] {
+  background: var(--bg) !important; color: var(--text) !important;
+  font-family: "Plus Jakarta Sans", Inter, system-ui, sans-serif !important;
+}
+.stApp p, .stApp li, .stApp label, .stApp span, .stApp h1, .stApp h2, .stApp h3 { color: var(--text); }
+[data-testid="stHeader"] { background: transparent !important; }
+[data-testid="stAppDeployButton"] { display: none !important; }
+/* Flèches natives pour replier / déplier le menu (Streamlit s'en souvient). */
+[data-testid="stSidebarCollapseButton"] button, [data-testid="stExpandSidebarButton"] { color: var(--muted) !important; }
+[data-testid="stExpandSidebarButton"] { background: var(--surface) !important; border: 1px solid var(--border) !important; border-radius: 10px; }
+.block-container { padding-top: 1.6rem !important; max-width: 1440px; }
+[data-testid="stWidgetLabel"] p, [data-testid="stCaptionContainer"], .stApp small { color: var(--muted) !important; }
+[data-testid="stHeaderActionElements"] { display: none !important; }
+
+/* Barre latérale */
+[data-testid="stSidebar"] { background: var(--surface) !important; border-right: 1px solid var(--border); }
+[data-testid="stSidebar"] * { color: var(--text); }
+.brand { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 22px; letter-spacing: -.02em; margin: 4px 0 18px; }
+.brand i { width: 34px; height: 34px; border-radius: 11px; background: var(--primary); display: inline-flex; align-items: center; justify-content: center; color: var(--on-primary); font-style: normal; font-size: 24px; }
+.me { display: flex; gap: 12px; align-items: center; padding: 12px; border-radius: 14px; background: var(--surface2); margin-bottom: 16px; font-size: 14px; line-height: 1.35; }
+.me .avatar { width: 40px; height: 40px; border-radius: 12px; background: var(--primary-soft); color: var(--primary); display: inline-flex; align-items: center; justify-content: center; font-weight: 800; }
+.me small { color: var(--muted) !important; }
+.side-title { font-size: 11px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--muted) !important; margin: 16px 0 6px 6px; }
+[data-testid="stSidebar"] [data-testid="stRadioOption"] > div > div:first-child { display: none; }
+[data-testid="stSidebar"] [role="radiogroup"] { gap: 2px; }
+[data-testid="stSidebar"] [role="radiogroup"] label { width: 100%; padding: 9px 12px; border-radius: 11px; margin: 0; }
+[data-testid="stSidebar"] [role="radiogroup"] label:hover { background: var(--surface2); }
+[data-testid="stSidebar"] [role="radiogroup"] label:has(input:checked) { background: var(--primary-soft); }
+[data-testid="stSidebar"] [role="radiogroup"] label:has(input:checked) * { color: var(--primary) !important; font-weight: 700; }
+
+/* Champs, listes, onglets, boutons */
+[data-baseweb="input"], [data-baseweb="base-input"], [data-baseweb="select"] > div,
+[data-baseweb="textarea"], .stTextArea textarea, .stDateInput input, .stTimeInput input, .stNumberInput input {
+  background: var(--surface2) !important; color: var(--text) !important; border-color: var(--border) !important;
+}
+[data-baseweb="input"] input, [data-baseweb="base-input"] input, [data-baseweb="base-input"], .stApp textarea { background-color: var(--surface2) !important; }
+.stApp input, .stApp textarea { color: var(--text) !important; -webkit-text-fill-color: var(--text) !important; }
+.stApp input::placeholder, .stApp textarea::placeholder { color: var(--muted) !important; -webkit-text-fill-color: var(--muted) !important; }
+[data-baseweb="popover"] ul, [data-baseweb="popover"] li, [data-baseweb="calendar"], [data-baseweb="menu"] { background: var(--surface) !important; color: var(--text) !important; }
+[data-baseweb="tag"] { background: var(--primary-soft) !important; }
+[data-baseweb="tag"] span { color: var(--primary) !important; }
+.stButton button, .stFormSubmitButton button, [data-testid="stPopover"] button {
+  border-radius: 11px; min-height: 40px; border: 1px solid var(--border); background: var(--surface); color: var(--text); font-weight: 600;
+}
+.stButton button:hover, [data-testid="stPopover"] button:hover { border-color: var(--primary); color: var(--primary); }
+.stButton button p, [data-testid="stPopover"] button p { color: inherit !important; }
+.stButton button[kind="primary"], .stFormSubmitButton button { background: var(--primary); border-color: var(--primary); color: var(--on-primary); }
+.stButton button[kind="primary"] p, .stFormSubmitButton button p { color: var(--on-primary) !important; }
+.stButton button[kind="tertiary"] { border: 0; background: transparent; }
+[data-testid="stForm"] { background: var(--surface); border: 1px solid var(--border); border-radius: 18px; box-shadow: 0 6px 24px var(--shadow); }
+/* Cases à cocher, interrupteurs, boutons radio, segments : couleur principale */
+[data-testid="stCheckbox"] label > div:not([data-testid]) { border-color: var(--border) !important; }
+[data-testid="stCheckbox"] label[data-selected="true"] > div:not([data-testid]) { background-color: var(--primary) !important; border-color: var(--primary) !important; }
+[data-testid="stMain"] [data-testid="stRadioOption"][data-selected="true"] > div > div:first-child { background-color: var(--primary) !important; border-color: var(--primary) !important; }
+[data-testid="stButtonGroup"] button { background: var(--surface) !important; border-color: var(--border) !important; }
+[data-testid="stButtonGroup"] button p { color: var(--text) !important; }
+[data-testid="stButtonGroup"] button[aria-checked="true"] { background: var(--primary) !important; border-color: var(--primary) !important; }
+[data-testid="stButtonGroup"] button[aria-checked="true"] p { color: var(--on-primary) !important; }
+[data-testid="stTab"] p { color: var(--muted) !important; font-weight: 600; }
+[data-testid="stTab"][aria-selected="true"] p { color: var(--primary) !important; }
+.react-aria-SelectionIndicator { background-color: var(--primary) !important; }
+[data-testid="stExpander"] details { background: var(--surface); border: 1px solid var(--border) !important; border-radius: 16px; }
+[data-testid="stCheckbox"] label p { color: var(--text) !important; }
+[data-testid="stAlert"] { border-radius: 14px; }
+
+/* Titres et chiffres */
+.hello { font-size: 15px; font-weight: 600; color: var(--muted) !important; margin: 0; }
+.page-title h1 { font-size: 34px; font-weight: 800; letter-spacing: -.03em; margin: 0; padding: 0 !important; color: var(--text) !important; }
+.page-title .subtitle { margin: 4px 0 0; color: var(--muted) !important; font-size: 14px; }
+.chips { display: flex; flex-wrap: wrap; gap: 10px; margin: 14px 0 6px; }
+.chip-stat { display: flex; flex-direction: column; gap: 2px; padding: 12px 16px; min-width: 120px; border-radius: 14px; background: var(--surface); border: 1px solid var(--border); }
+.chip-stat b { font-size: 20px; font-weight: 800; color: var(--text) !important; }
+.chip-stat span { font-size: 12px; color: var(--muted) !important; }
+
+/* Panneaux */
+.panel { background: var(--surface); border: 1px solid var(--border); border-radius: 18px; padding: 18px 20px; margin-bottom: 14px; box-shadow: 0 6px 24px var(--shadow); }
+.panel-head { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; margin-bottom: 10px; }
+.panel-head h3 { font-size: 16px !important; font-weight: 800 !important; margin: 0; padding: 0 !important; color: var(--text) !important; letter-spacing: -.01em; }
+.panel-head span { font-size: 12px; color: var(--muted) !important; }
+.empty { color: var(--muted) !important; margin: 6px 0; font-size: 14px; }
+.muted { color: var(--muted) !important; }
+
+/* Entrées */
+.entry { display: flex; align-items: center; gap: 12px; padding: 11px 12px; border-radius: 12px; background: var(--surface2); margin-bottom: 8px; }
+.entry.compact { padding: 7px 8px; gap: 7px; margin-bottom: 6px; font-size: 12.5px; line-height: 1.3; }
+.entry.compact .dot { width: 7px; height: 7px; align-self: flex-start; margin-top: 5px; }
+.entry.compact .time { display: block; margin: 0; font-size: 11px; }
+.entry .dot { flex: none; width: 10px; height: 10px; border-radius: 50%; }
+.entry .txt { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.entry .name { font-weight: 600; color: var(--text) !important; overflow-wrap: break-word; hyphens: auto; }
+.entry .meta { font-size: 12px; color: var(--muted) !important; }
+.entry .time { font-variant-numeric: tabular-nums; color: var(--muted) !important; margin-right: 8px; font-weight: 700; }
+.entry .sig { color: var(--primary) !important; font-weight: 800; margin-right: 6px; }
+.entry.closed .name { color: var(--muted) !important; }
+.entry.struck .name { text-decoration: line-through; }
+.entry .tag { font-size: 11px; font-weight: 700; padding: 4px 9px; border-radius: 999px; white-space: nowrap; }
+.due.late { color: #E5484D !important; font-weight: 700; }
+
+/* Calendrier */
+[class*="st-key-cal-"] { background: var(--surface); border: 1px solid var(--border); border-radius: 18px; padding: 14px 16px 12px; margin-bottom: 14px; gap: 2px; box-shadow: 0 6px 24px var(--shadow); }
+[class*="st-key-cal-"] [data-testid="stHorizontalBlock"] { gap: 3px; }
+[class*="st-key-cal-"] [data-testid="stColumn"] { min-width: 0 !important; }
+[class*="st-key-cal-"] .stButton button { min-height: 34px; height: 34px; padding: 0 2px; border-radius: 10px; font-weight: 500; }
+.cal-title { text-align: center; font-weight: 800; font-size: 16px; margin: 0; }
+.dow { display: grid; grid-template-columns: repeat(7, 1fr); text-align: center; font-size: 11px; font-weight: 700; color: var(--muted); margin: 4px 0 2px; }
+.dow span { color: var(--muted) !important; }
+
+/* Semaine et tableau */
+.day-col { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 10px; min-height: 260px; }
+.day-col.today { border-color: var(--primary); box-shadow: 0 0 0 2px var(--primary-soft); }
+.day-head { display: flex; justify-content: space-between; align-items: baseline; margin: 0 0 10px; }
+.day-head b { font-size: 13px; font-weight: 800; color: var(--text) !important; }
+.day-head span { font-size: 11px; font-weight: 700; color: var(--muted) !important; background: var(--surface2); border-radius: 999px; padding: 1px 7px; }
+.day-col.today .day-head b { color: var(--primary) !important; }
+.col-head { display: flex; align-items: center; gap: 8px; font-weight: 800; margin: 0 0 10px; }
+.col-head i { width: 10px; height: 10px; border-radius: 50%; }
+.col-head span { color: var(--muted) !important; font-weight: 600; font-size: 13px; }
+
+/* Habitudes, focus, humeur */
+.streak { font-weight: 800; color: var(--primary) !important; }
+.ring-text { font-size: 22px; font-weight: 800; fill: var(--text); }
+.ring-sub { font-size: 11px; fill: var(--muted); font-weight: 600; }
+.timer { display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 10px 0; }
+.timer .phase { font-weight: 800; letter-spacing: .08em; text-transform: uppercase; font-size: 12px; color: var(--primary) !important; }
+.timer .ring-text { font-size: 44px; }
+.big { font-size: 34px !important; font-weight: 800 !important; margin: 0; line-height: 1.1; color: var(--text) !important; }
+.mood-note { padding: 10px 12px; border-radius: 12px; background: var(--surface2); margin-bottom: 8px; font-size: 14px; }
+.mood-note b { color: var(--primary) !important; margin-right: 6px; }

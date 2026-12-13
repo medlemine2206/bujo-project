@@ -7,7 +7,7 @@ notes, rangés en Daily Logs, Monthly Logs, Future Log et collections, avec le
 geste central de la méthode : la **migration** des tâches non terminées.
 
 * aucune dépendance (bibliothèque standard uniquement) ;
-* 284 tests, **100 % de couverture** ;
+* 317 tests, **100 % de couverture** ;
 * une commande `bujo` et une interface graphique Streamlit en bonus.
 
 Projet de génie logiciel — CY Tech, 2026. Le modèle objet et les choix de
@@ -114,24 +114,43 @@ Le journal est enregistré dans `~/.bujo/journal.json` (modifiable avec
 ## Interface graphique (bonus)
 
 ```bash
-pip install streamlit
+pip install -r requirements.txt
 streamlit run app/streamlit_app.py
 ```
 
 Au premier lancement, un questionnaire demande le prénom, le profil
 (étudiant, enseignant, administration, alternant, usage personnel) et les
-objectifs. L'accueil, les **modèles** proposés (« Préparer un examen »,
-« Préparer un cours pour ING1 », « Planifier une réunion »…) et les
-collections de départ en dépendent. Le calendrier est cliquable et le menu
-peut être masqué.
+objectifs : l'accueil, les **modèles** proposés et les collections de départ
+en dépendent. L'interface propose ensuite :
+
+| Page | Contenu |
+|---|---|
+| Aujourd'hui | saisie rapide ou par modèle, Daily Log avec boutons Fait / Demain / Abandon, calendrier cliquable, habitudes et humeur du jour |
+| Semaine | les 7 jours côte à côte |
+| Tableau | les tâches par état (à faire, terminées, reportées, abandonnées) |
+| Mois | calendrier cliquable et tâches du mois, migration du mois |
+| Habitudes | grille de la semaine, séries, historique sur 8 semaines |
+| Focus | minuteur Pomodoro, sessions enregistrées par tâche |
+| Humeur | humeur du jour et courbe sur 30 jours |
+| Statistiques | graphiques des tâches, tâches qui traînent, concentration |
+| Future Log, Collections, Recherche | comme dans la bibliothèque |
+
+Un interrupteur passe en **mode sombre**, et le menu peut être masqué.
 
 ```python
+from datetime import date
 from bujo.profile import UserProfile
 from bujo.templates import TEMPLATES
+from bujo.trackers import Trackers
 
 prof = UserProfile("Léa", "teacher", groups=["ING1"])
 prof.setup(journal)                      # crée la collection « Classe ING1 »
 TEMPLATES["prepare_class"].apply(journal, subject="Python", group="ING1")
+
+trackers = Trackers()
+trackers.add_habit("Lire 20 minutes")
+trackers.toggle("Lire 20 minutes", date.today())
+trackers.set_mood(date.today(), 4, "bonne journée")
 ```
 
 ## Docker (bonus)
