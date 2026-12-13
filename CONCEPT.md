@@ -92,8 +92,11 @@ le log fait juste `entry.render()` sans savoir de quel type il s'agit.
 | `bujo/search.py`          | Recherche multi-critères, tâches en retard        | 3      |
 | `bujo/export.py`          | Export Markdown                                   | 3      |
 | `bujo/stats.py`           | Bilan, chaîne de migration, tâches chroniques     | 3      |
+| `bujo/profile.py`         | Profil de l'utilisateur (questionnaire)           | bonus  |
+| `bujo/templates.py`       | Modèles d'entrées selon le profil                 | bonus  |
+| `bujo/trackers.py`        | Habitudes, humeur, sessions de concentration      | bonus  |
 | `bujo/cli.py`             | Commande `bujo` (argparse) + assistant de revue   | bonus  |
-| `app/streamlit_app.py`    | Interface graphique Streamlit                     | bonus  |
+| `app/`                    | Interface Streamlit (`ui.py`, `views.py`)         | bonus  |
 
 ## 6. Future Log et collections
 

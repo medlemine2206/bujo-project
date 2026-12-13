@@ -3,6 +3,18 @@
 Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/),
 versions selon [SemVer](https://semver.org/lang/fr/).
 
+## [1.2.0] — 2026-12-11
+
+### Ajouté
+- Module `bujo.trackers` : suivi d'habitudes (séries, taux), humeur du
+  jour (1 à 5 + note) et sessions de concentration, sauvegardés dans
+  `trackers.json`.
+- Nouvelle interface, entièrement redessinée, avec mode clair / sombre :
+  vues Semaine, Tableau (par état), Habitudes (grille + historique),
+  Focus (minuteur Pomodoro), Humeur (graphique sur 30 jours) et
+  Statistiques (graphiques).
+- Code de l'interface découpé en `ui.py` (composants) et `views.py` (pages).
+
 ## [1.1.0] — 2026-12-05
 
 ### Ajouté

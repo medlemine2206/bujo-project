@@ -31,6 +31,11 @@ Modèles d'entrées
 
 .. automodule:: bujo.templates
 
+Trackers (habitudes, humeur, concentration)
+-------------------------------------------
+
+.. automodule:: bujo.trackers
+
 Sauvegarde
 ----------
 
